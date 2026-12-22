@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meaning of Zodiac signs | ความหมาย 12 ราศีในโหราศาสตร์ตะวันตก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&family=Sriracha&display=swap" rel="stylesheet" />
+  <style>
+    /* หมายเหตุ: หากมีไฟล์ฟอนต์ JS Toomtam อยู่ในโฟลเดอร์เดียวกับ index.html สามารถเปิดใช้ @font-face ด้านล่างได้ครับ
+    @font-face {
+      font-family: 'JS Toomtam';
+      src: url('JSToomtam.ttf') format('truetype');
+      font-display: swap;
+    }
+    */
+    :root {
+      --font-heading: 'JS Toomtam', 'Mali', 'Sriracha', cursive;
+      --font-body: 'Prompt', 'Noto Sans Thai', sans-serif;
+      --bg-top: #2b1055;
+      --bg-mid: #5b2a86;
+      --bg-bottom: #ffd6e8;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #2d1b4e;
+      --text-muted: #5c4b7d;
+      --accent-purple: #6b21a8;
+      --accent-pink: #ec4899;
+      --fire: #ef4444;
+      --earth: #10b981;
+      --air: #3b82f6;
+      --water: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      text-align: center;
+      padding: 56px 20px 32px;
+      color: #ffffff;
+    }
+
+    header h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      margin-bottom: 12px;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #f3e8ff;
+      font-weight: 300;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.95);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: 0 6px 20px rgba(43, 16, 85, 0.25);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #ffffff;
+      color: var(--accent-purple);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 24px rgba(43, 16, 85, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(43, 16, 85, 0.24);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .symbol {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .badge.fire { background: var(--fire); }
+    .badge.earth { background: var(--earth); }
+    .badge.air { background: var(--air); }
+    .badge.water { background: var(--water); }
+
+    .card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      color: var(--bg-top);
+      margin-bottom: 4px;
+    }
+
+    .card .meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card .summary {
+      font-size: 0.9rem;
+      color: #3f3060;
+      margin-bottom: 14px;
+    }
+
+    .card .cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-pink);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 9, 48, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f3e8ff;
+      color: var(--accent-purple);
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-right: 40px;
+    }
+
+    .modal-header .symbol {
+      font-size: 3rem;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--bg-top);
+      line-height: 1.1;
+    }
+
+    .modal-info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .info-pill {
+      background: #f8f2ff;
+      color: var(--accent-purple);
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #f1e8ff;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #f5f0ff;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+      color: #fff;
+    }
+
+    .tab-content {
+      font-size: 0.96rem;
+      color: #362559;
+      background: #fdf9ff;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid #f0e3ff;
+    }
+
+    .tab-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .top-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-purple);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(43, 16, 85, 0.35);
+      display: none;
+      z-index: 900;
+    }
+
+    .top-btn.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meaning of Zodiac signs</h1>
+    <p>เรียนรู้ความหมาย 12 ราศีในโหราศาสตร์ตะวันตกสำหรับผู้เริ่มต้น แยกแง่มุมการทำนายทั้งนิสัย การงาน ความรัก การเงิน และจุดแข็ง–ข้อควรระวัง</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหาชื่อราศี เช่น เมษ, Aries, ธาตุไฟ..." />
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">ทั้งหมด (12)</button>
+        <button class="filter-btn" data-filter="fire">ธาตุไฟ 🔥</button>
+        <button class="filter-btn" data-filter="earth">ธาตุดิน 🌱</button>
+        <button class="filter-btn" data-filter="air">ธาตุลม 💨</button>
+        <button class="filter-btn" data-filter="water">ธาตุน้ำ 💧</button>
+      </div>
+    </section>
+
+    <section class="grid" id="zodiacGrid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeModal" aria-label="ปิด">×</button>
+      <div class="modal-header">
+        <div class="symbol" id="mSymbol"></div>
+        <div>
+          <h2 id="mName"></h2>
+          <div id="mDates" style="font-size:0.88rem;color:#6b5b95;"></div>
+        </div>
+      </div>
+      <div class="modal-info-row">
+        <span class="info-pill" id="mElement"></span>
+        <span class="info-pill" id="mModality"></span>
+        <span class="info-pill" id="mRuler"></span>
+      </div>
+      <div class="tabs" id="modalTabs">
+        <button class="tab-btn active" data-tab="personality">นิสัยและตัวตน</button>
+        <button class="tab-btn" data-tab="career">สไตล์การทำงาน</button>
+        <button class="tab-btn" data-tab="love">ความรัก</button>
+        <button class="tab-btn" data-tab="finance">การเงิน</button>
+        <button class="tab-btn" data-tab="balance">จุดแข็ง / ข้อควรระวัง</button>
+      </div>
+      <div class="tab-content" id="tabContent"></div>
+    </div>
+  </div>
+
+  <button class="top-btn" id="topBtn" title="กลับขึ้นด้านบน">↑</button>
+
+  <script>
+    const zodiacData = [
+      {
+        id: "aries",
+        symbol: "♈",
+        name: "ราศีเมษ (Aries)",
+        dates: "21 มี.ค. – 19 เม.ย.",
+        element: "fire",
+        elementLabel: "ธาตุไฟ (Fire)",
+        modality: "เริ่มต้น (Cardinal)",
+        ruler: "ดาวเจ้าเรือน: อังคาร (Mars)",
+        summary: "พลังงานแห่งการเริ่มต้น กล้าลุย ตรงไปตรงมา และรักความท้าทาย",
+        personality: "เป็นคนตรงไปตรงมา คิดไวทำไว มีไฟในการริเริ่มสิ่งใหม่ ๆ ชอบความเป็นอิสระและการเป็นผู้นำ ไม่ชอบความอืดอาดหรือการรอคอยนาน ๆ",
+        career: "เหมาะกับงานที่ต้องตัดสินใจเร็ว บุกเบิกโปรเจกต์ใหม่ งานอิสระ หรือสายแข่งขัน ทำงานได้ดีที่สุดเมื่อมีเป้าหมายชัดเจนและมีพื้นที่ให้ลงมือทำเอง",
+        love: "แสดงออกชัดเจน จริงใจ และคลั่งรักในช่วงเริ่มต้น ชอบความสัมพันธ์ที่มีสีสันไม่น่าเบื่อ แต่ต้องระวังความใจร้อนหรือการอยากเอาชนะในเวลาทะเลาะกัน",
+        finance: "หาเงินเก่งจากความกล้าเสี่ยงและความขยัน แต่ก็ใช้เงินไวตามอารมณ์เช่นกัน ควรฝึกตั้งระบบออมอัตโนมัติและคิดทบทวนก่อนซื้อของชิ้นใหญ่",
+        balance: "จุดแข็ง: กล้าหาญ กระตือรือร้น ฟื้นตัวเร็ว | ข้อควรระวัง: ใจร้อน เบื่อง่าย และอาจมองข้ามรายละเอียดเล็ก ๆ"
+      },
+      {
+        id: "taurus",
+        symbol: "♉",
+        name: "ราศีพฤษภ (Taurus)",
+        dates: "20 เม.ย. – 20 พ.ค.",
+        element: "earth",
+        elementLabel: "ธาตุดิน (Earth)",
+        modality: "คงที่ (Fixed)",
+        ruler: "ดาวเจ้าเรือน: ศุกร์ (Venus)",
+        summary: "มั่นคง ใจเย็น รักความสบาย และให้ความสำคัญกับคุณค่าที่จับต้องได้",
+        personality: "สุขุม อดทน น่าเชื่อถือ รักความสงบและสุนทรียภาพผ่านประสาทสัมผัส เช่น อาหารอร่อย ดนตรี หรือของสวย ๆ งาม ๆ ไม่ชอบการเปลี่ยนแปลงแบบกะทันหัน",
+        career: "ถนัดงานที่ต้องใช้ความสม่ำเสมอ การบริหารจัดการระยะยาว การเงิน ศิลปะ หรืองานที่สร้างผลลัพธ์เป็นรูปธรรม ทำงานช้าแต่มั่นคงและเก็บงานละเอียด",
+        love: "มั่นคง ซื่อสัตย์ และแสดงความรักผ่านการดูแลเอาใจใส่ในชีวิตประจำวัน ต้องการความรู้สึกปลอดภัยในความสัมพันธ์ หากผูกพันแล้วจะรักยาวนาน",
+        finance: "มีหัวด้านการสร้างฐานะและเก็บสะสมทรัพย์สิน มักคิดถึงความคุ้มค่าระยะยาว แต่บางครั้งอาจยอมจ่ายแพงเพื่อความสะดวกสบายหรือของที่ถูกใจจริง ๆ",
+        balance: "จุดแข็ง: อดทน มีรสนิยม น่าไว้ใจ | ข้อควรระวัง: ดื้อเงียบ ยึดติดความเคยชิน และปรับตัวยากเมื่อเจอเรื่องฉับพลัน"
+      },
+      {
+        id: "gemini",
+        symbol: "♊",
+        name: "ราศีเมถุน (Gemini)",
+        dates: "21 พ.ค. – 20 มิ.ย.",
+        element: "air",
+        elementLabel: "ธาตุลม (Air)",
+        modality: "แปรปรวน (Mutable)",
+        ruler: "ดาวเจ้าเรือน: พุธ (Mercury)",
+        summary: "ช่างสงสัย เรียนรู้ไว สื่อสารคล่อง และปรับตัวเก่ง",
+        personality: "เป็นคนหัวไว ชอบแลกเปลี่ยนความคิดเห็นและติดตามเรื่องราวใหม่ ๆ อยู่เสมอ เข้ากับคนง่าย มีหลายมุมในตัวเองและขี้เบื่อหากต้องทำอะไรซ้ำซาก",
+        career: "โดดเด่นด้านการสื่อสาร การเขียน คอนเทนต์ การสอน การตลาด หรือการประสานงาน ทำหลายอย่างพร้อมกันได้ดี แต่ต้องระวังการเปิดหลายโปรเจกต์แล้วปิดไม่ลง",
+        love: "ต้องการคู่ที่คุยกันรู้เรื่อง มีอารมณ์ขัน และเติบโตทางความคิดไปด้วยกันได้ หากความสัมพันธ์จำเจหรือคุยกันคนละภาษาจะรู้สึกห่างเหินได้ง่าย",
+        finance: "หาเงินได้จากหลากหลายช่องทางและความรู้เฉพาะตัว แต่รายจ่ายมักหมดไปกับการเรียนรู้ คอร์ส หรืออุปกรณ์ใหม่ ๆ ควรทำบัญชีแยกกระเป๋าให้ชัดเจน",
+        balance: "จุดแข็ง: ไหวพริบดี ปรับตัวเก่ง สื่อสารเป็นเลิศ | ข้อควรระวัง: วอกแวกง่าย คิดเยอะ และขาดความต่อเนื่อง"
+      },
+      {
+        id: "cancer",
+        symbol: "♋",
+        name: "ราศีกรกฎ (Cancer)",
+        dates: "21 มิ.ย. – 22 ก.ค.",
+        element: "water",
+        elementLabel: "ธาตุน้ำ (Water)",
+        modality: "เริ่มต้น (Cardinal)",
+        ruler: "ดาวเจ้าเรือน: จันทร์ (Moon)",
+        summary: "อ่อนโยน ช่างดูแล ผูกพันกับบ้านและความรู้สึกภายใน",
+        personality: "มีความเห็นอกเห็นใจสูง เซนส์ไว อ่านบรรยากาศเก่ง ให้ความสำคัญกับครอบครัวและคนใกล้ชิด เมื่อไม่สบายใจมักหลบเข้ามุมปลอดภัยเพื่อทบทวนตัวเอง",
+        career: "เหมาะกับงานบริการ การดูแลผู้อื่น งานด้านอสังหาริมทรัพย์ อาหาร หรือสายสร้างสรรค์ที่ต้องใช้ความเข้าใจอารมณ์คน ทำงานได้ดีในบรรยากาศที่ไว้ใจได้",
+        love: "อบอุ่น ใส่ใจรายละเอียด และอยากสร้างความมั่นคงร่วมกัน เมื่อรักใครจะทุ่มเทดูแลอย่างเต็มที่ แต่ต้องระวังความน้อยใจหรือการเก็บความรู้สึกไว้คนเดียว",
+        finance: "เน้นเก็บเงินเพื่อความปลอดภัยของตัวเองและครอบครัว มักระมัดระวังเรื่องค่าใช้จ่ายใหญ่ ๆ แต่อาจเผลอจ่ายเงินตามอารมณ์เวลาเครียดหรือเพื่อคนที่รัก",
+        balance: "จุดแข็ง: อบอุ่น ซื่อสัตย์ เข้าใจคนอื่นลึกซึ้ง | ข้อควรระวัง: อารมณ์อ่อนไหวง่าย และยึดติดกับอดีต"
+      },
+      {
+        id: "leo",
+        symbol: "♌",
+        name: "ราศีสิงห์ (Leo)",
+        dates: "23 ก.ค. – 22 ส.ค.",
+        element: "fire",
+        elementLabel: "ธาตุไฟ (Fire)",
+        modality: "คงที่ (Fixed)",
+        ruler: "ดาวเจ้าเรือน: อาทิตย์ (Sun)",
+        summary: "มั่นใจ อบอุ่น มีพลังสร้างสรรค์ และต้องการแสดงออกอย่างภาคภูมิ",
+        personality: "มีเสน่ห์เฉพาะตัว ใจกว้าง รักศักดิ์ศรี และชอบสร้างบรรยากาศให้คนรอบข้างมีความสุข ชอบได้รับคำชื่นชมและต้องการรู้สึกว่าตัวเองมีคุณค่า",
+        career: "เหมาะกับงานที่ต้องใช้ความเป็นผู้นำ การนำเสนอ บันเทิง การออกแบบ หรือธุรกิจส่วนตัวที่แสดงตัวตนได้ชัดเจน ทำงานเต็มที่เมื่องานนั้นมีเกียรติและพื้นที่ให้เฉิดฉาย",
+        love: "โรแมนติก ชัดเจน และอยากให้คนรักภูมิใจในตัวเอง ทุ่มเทและปกป้องคนรักเก่ง แต่ต้องระวังอีโก้หรือความคาดหวังให้คนรักตอบสนองความต้องการตลอดเวลา",
+        finance: "กล้าหาญในการหาเงินและสร้างรายได้จากความสามารถของตัวเอง ชอบให้รางวัลตัวเองและเลี้ยงดูคนรอบข้าง ควรระวังการใช้จ่ายเพื่อภาพลักษณ์เกินความจำเป็น",
+        balance: "จุดแข็ง: มั่นใจ ใจกว้าง สร้างแรงบันดาลใจเก่ง | ข้อควรระวัง: ยึดตัวเองเป็นศูนย์กลาง และรับคำวิจารณ์ตรง ๆ ได้ยาก"
+      },
+      {
+        id: "virgo",
+        symbol: "♍",
+        name: "ราศีกันย์ (Virgo)",
+        dates: "23 ส.ค. – 22 ก.ย.",
+        element: "earth",
+        elementLabel: "ธาตุดิน (Earth)",
+        modality: "แปรปรวน (Mutable)",
+        ruler: "ดาวเจ้าเรือน: พุธ (Mercury)",
+        summary: "ช่างสังเกต เป็นระบบ เน้นความถูกต้องและการพัฒนาให้ดีขึ้น",
+        personality: "ละเอียดรอบคอบ วิเคราะห์เก่ง ชอบจัดระเบียบสิ่งต่าง ๆ ให้ลงตัว มักเป็นคนที่มองเห็นจุดบกพร่องเล็ก ๆ ที่คนอื่นมองข้าม และชอบช่วยเหลือผู้อื่นในเชิงปฏิบัติ",
+        career: "โดดเด่นด้านงานวิเคราะห์ เอกสาร การแพทย์ งานวิจัย งานวางระบบ หรืองานที่ต้องการความแม่นยำสูง เป็นคนทำงานรับผิดชอบและพึ่งพาได้",
+        love: "แสดงความรักผ่านการกระทำและการช่วยแก้ปัญหาให้คนรัก ไม่ใช่สายพูดหวานพร่ำเพรื่อ แต่อาจเผลอจู้จี้หรือคาดหวังความสมบูรณ์แบบมากเกินไป",
+        finance: "รอบคอบ วางแผนดี และรู้จักเปรียบเทียบความคุ้มค่าก่อนจ่าย มักมีเงินสำรองฉุกเฉินเสมอ แต่บางครั้งอาจกังวลเรื่องเงินมากเกินไปจนไม่กล้าผ่อนคลาย",
+        balance: "จุดแข็ง: ละเอียด รอบคอบ พึ่งพาได้ | ข้อควรระวัง: คิดมาก จู้จี้ และกดดันตัวเองเรื่องความสมบูรณ์แบบ"
+      },
+      {
+        id: "libra",
+        symbol: "♎",
+        name: "ราศีตุลย์ (Libra)",
+        dates: "23 ก.ย. – 22 ต.ค.",
+        element: "air",
+        elementLabel: "ธาตุลม (Air)",
+        modality: "เริ่มต้น (Cardinal)",
+        ruler: "ดาวเจ้าเรือน: ศุกร์ (Venus)",
+        summary: "รักความยุติธรรม มีรสนิยม และให้ความสำคัญกับสมดุลในความสัมพันธ์",
+        personality: "สุภาพ มีเสน่ห์ เข้าใจมุมมองของทั้งสองฝ่าย ชอบความสงบเรียบร้อยและไม่ชอบความขัดแย้งที่รุนแรง แต่มักใช้เวลานานเวลาต้องตัดสินใจเรื่องสำคัญ",
+        career: "เหมาะกับงานเจรจาต่อรอง กฎหมาย ประชาสัมพันธ์ ศิลปะ การออกแบบ หรือการทำงานเป็นทีมที่ต้องประสานประโยชน์ระหว่างหลายฝ่าย",
+        love: "ให้ความสำคัญกับการมีคู่และการสร้างความสัมพันธ์ที่เท่าเทียม โรแมนติกและใส่ใจมารยาท แต่ต้องระวังการยอมตามคนอื่นมากเกินไปจนลืมความต้องการของตัวเอง",
+        finance: "หาเงินได้ดีจากงานที่เกี่ยวข้องกับผู้คนและความสวยงาม มักใช้จ่ายไปกับการแต่งตัว การเข้าสังคม หรือของแต่งบ้านให้ดูดี ควรตั้งงบความสุขไว้ชัดเจน",
+        balance: "จุดแข็ง: มีเสน่ห์ ยุติธรรม ประนีประนอมเก่ง | ข้อควรระวัง: ลังเล ตัดสินใจช้า และหนีปัญหาเพื่อรักษาบรรยากาศ"
+      },
+      {
+        id: "scorpio",
+        symbol: "♏",
+        name: "ราศีพิจิก (Scorpio)",
+        dates: "23 ต.ค. – 21 พ.ย.",
+        element: "water",
+        elementLabel: "ธาตุน้ำ (Water)",
+        modality: "คงที่ (Fixed)",
+        ruler: "ดาวเจ้าเรือน: พลูโต (Pluto) / อังคาร (ดั้งเดิม)",
+        summary: "ลุ่มลึก จริงจัง มีสัญชาตญาณเฉียบคม และทุ่มเทสุดตัว",
+        personality: "เป็นคนมีพลังภายในสูง ชอบค้นหาความจริงเบื้องหลังสิ่งต่าง ๆ ไม่ชอบความผิวเผิน รักความเป็นส่วนตัว และมีความอดทนสูงมากเมื่อตั้งเป้าหมายแล้ว",
+        career: "เหมาะกับงานสืบค้น จิตวิทยา โหราศาสตร์ การเงินเชิงลึก งานวิจัย หรือการแก้ปัญหาวิกฤต ทำงานได้ดีที่สุดเมื่อได้รับอิสระและความไว้วางใจ",
+        love: "จริงจัง ลึกซึ้ง และต้องการความซื่อสัตย์แบบร้อยเปอร์เซ็นต์ หากไว้ใจใครจะทุ่มเทและปกป้องเต็มที่ แต่ต้องระวังความหึงหวงหรือการระแวงมากเกินไป",
+        finance: "เข้าใจเรื่องมูลค่า การลงทุน หรือการบริหารทรัพยากรร่วมกับผู้อื่นได้ดี มักเก็บเรื่องการเงินเป็นความลับ และมีพลังในการฟื้นตัวจากวิกฤตการเงินได้ไว",
+        balance: "จุดแข็ง: มุ่งมั่น อ่านคนขาด ลึกซึ้ง | ข้อควรระวัง: เจ้าคิดเจ้าแค้น หวาดระแวง และเก็บกดอารมณ์"
+      },
+      {
+        id: "sagittarius",
+        symbol: "♐",
+        name: "ราศีธนู (Sagittarius)",
+        dates: "22 พ.ย. – 21 ธ.ค.",
+        element: "fire",
+        elementLabel: "ธาตุไฟ (Fire)",
+        modality: "แปรปรวน (Mutable)",
+        ruler: "ดาวเจ้าเรือน: พฤหัสบดี (Jupiter)",
+        summary: "รักอิสระ มองโลกกว้าง ชอบเรียนรู้ปรัชญาและการผจญภัยใหม่ ๆ",
+        personality: "มองโลกในแง่ดี เปิดกว้าง ชอบตั้งคำถามกับความหมายของชีวิต และต้องการพื้นที่อิสระทั้งทางกายและความคิด พูดตรงแต่มีเจตนาดี",
+        career: "เหมาะกับงานสอน การท่องเที่ยว ภาษา ต่างประเทศ สื่อสารมวลชน หรือการเป็นที่ปรึกษา ทำงานได้ดีเมื่อมีอิสระและได้ขยายขอบเขตความรู้",
+        love: "ชอบความรักที่เป็นเหมือนเพื่อนร่วมเดินทาง ไม่ผูกมัดหรือควบคุมกันมากเกินไป ต้องการคู่ที่เปิดใจกว้างและพร้อมเรียนรู้สิ่งใหม่ไปด้วยกัน",
+        finance: "มีมุมมองเรื่องเงินแบบไม่ตระหนี่และเชื่อว่าเดี๋ยวก็หาใหม่ได้ แต่ควรระวังการใช้จ่ายเกินตัวไปกับการเดินทางหรือโปรเจกต์ใหญ่ที่ยังไม่ได้คำนวณความเสี่ยง",
+        balance: "จุดแข็ง: มองโลกแง่ดี ใจกว้าง เรียนรู้เร็ว | ข้อควรระวัง: พูดตรงเกินไป เบื่อกรอบ และรับปากง่ายแต่ทำไม่ทัน"
+      },
+      {
+        id: "capricorn",
+        symbol: "♑",
+        name: "ราศีมังกร (Capricorn)",
+        dates: "22 ธ.ค. – 19 ม.ค.",
+        element: "earth",
+        elementLabel: "ธาตุดิน (Earth)",
+        modality: "เริ่มต้น (Cardinal)",
+        ruler: "ดาวเจ้าเรือน: เสาร์ (Saturn)",
+        summary: "มีวินัย จริงจัง มองการณ์ไกล และสร้างความสำเร็จด้วยความพยายาม",
+        personality: "สุขุม รอบคอบ และมีความรับผิดชอบสูง มักวางแผนชีวิตเป็นขั้นเป็นตอน ไม่ชอบพึ่งพาใครหากไม่จำเป็น และจะค่อย ๆ เปิดเผยความอ่อนโยนเมื่อสนิทจริง ๆ",
+        career: "โดดเด่นด้านการบริหาร การจัดการโครงสร้าง งานสายองค์กร การเงิน หรือธุรกิจระยะยาว ยิ่งเวลาผ่านไปประสบการณ์จะยิ่งส่งผลให้ประสบความสำเร็จสูง",
+        love: "จริงจังและไม่ค่อยเล่นกับความรู้สึก เลือกคู่ด้วยเหตุผลและความมั่นคง แสดงความรักผ่านการลงมือทำและการสร้างอนาคตร่วมกัน",
+        finance: "วางแผนการเงินเก่ง เน้นความมั่นคงระยะยาวและการลงทุนที่จับต้องได้ มักค่อย ๆ สร้างฐานะให้แข็งแรงขึ้นตามอายุและไม่ค่อยเสี่ยงอย่างไร้เหตุผล",
+        balance: "จุดแข็ง: มีวินัย อดทน บริหารจัดการเก่ง | ข้อควรระวัง: เครียดง่าย เข้มงวดกับตัวเองเกินไป และปิดกั้นอารมณ์"
+      },
+      {
+        id: "aquarius",
+        symbol: "♒",
+        name: "ราศีกุมภ์ (Aquarius)",
+        dates: "20 ม.ค. – 18 ก.พ.",
+        element: "air",
+        elementLabel: "ธาตุลม (Air)",
+        modality: "คงที่ (Fixed)",
+        ruler: "ดาวเจ้าเรือน: ยูเรนัส (Uranus) / เสาร์ (ดั้งเดิม)",
+        summary: "คิดต่าง มีเอกลักษณ์ รักอิสระ และมองไปข้างหน้าเพื่อส่วนรวม",
+        personality: "เป็นตัวของตัวเองสูง ชอบตั้งคำถามกับกรอบเดิม ๆ มีมุมมองทันสมัยและเป็นเหตุเป็นผล เข้ากับคนได้หลากหลายกลุ่มแต่ยังคงรักษาระยะห่างทางอารมณ์บางส่วนไว้",
+        career: "เหมาะกับงานเทคโนโลยี นวัตกรรม ออนไลน์ สังคมออนไลน์ หรืองานเพื่อสังคม ทำงานได้ดีที่สุดเมื่อได้รับอิสระในการคิดค้นวิธีใหม่ ๆ",
+        love: "ให้ความสำคัญกับมิตรภาพและความเคารพในพื้นที่ส่วนตัว ไม่ชอบความรักที่ตามติดหรือควบคุม ต้องเป็นทั้งเพื่อนและคนรักที่เข้าใจความเป็นตัวเองของกันและกัน",
+        finance: "อาจมีแนวคิดการหาเงินที่แปลกใหม่หรือใช้เทคโนโลยีเข้ามาช่วย รายจ่ายมักไปทางอุปกรณ์ล้ำ ๆ หรือสิ่งที่ตอบโจทย์อุดมการณ์ส่วนตัว",
+        balance: "จุดแข็ง: สร้างสรรค์ มองการณ์ไกล ใจกว้างต่อความแตกต่าง | ข้อควรระวัง: ดูเย็นชา ดื้อในความคิดตัวเอง และคาดเดายาก"
+      },
+      {
+        id: "pisces",
+        symbol: "♓",
+        name: "ราศีมีน (Pisces)",
+        dates: "19 ก.พ. – 20 มี.ค.",
+        element: "water",
+        elementLabel: "ธาตุน้ำ (Water)",
+        modality: "แปรปรวน (Mutable)",
+        ruler: "ดาวเจ้าเรือน: เนปจูน (Neptune) / พฤหัสบดี (ดั้งเดิม)",
+        summary: "อ่อนโยน ช่างฝัน จินตนาการสูง และเชื่อมโยงกับความรู้สึกลึก ๆ",
+        personality: "มีความเมตตาสูง อ่อนไหวต่อบรรยากาศรอบตัว มีสัญชาตญาณและจินตนาการกว้างไกล เข้าใจศิลปะและความรู้สึกที่ซับซ้อนได้ดี แต่ต้องระวังการซึมซับพลังลบจากคนอื่น",
+        career: "เหมาะกับงานศิลปะ ดนตรี งานเขียน จิตวิทยา งานเยียวยา หรืองานที่ต้องใช้จินตนาการและความเข้าอกเข้าใจ ควรมีตารางงานที่ช่วยดึงกลับมาสู่ความเป็นจริงบ้าง",
+        love: "โรแมนติก ช่างฝัน และพร้อมเข้าใจคนรักเสมอ แต่ต้องระวังการมองคนรักดีเกินความเป็นจริง หรือการยอมเสียสละมากจนลืมขีดจำกัดของตัวเอง",
+        finance: "การเงินอาจขึ้นลงตามแรงบันดาลใจและความรู้สึก ไม่ค่อยชอบเรื่องตัวเลขที่ซับซ้อน ควรมีระบบช่วยจัดการอัตโนมัติและระวังการให้คนอื่นยืมเงินเพราะความสงสาร",
+        balance: "จุดแข็ง: จินตนาการสูง เมตตา ปรับตัวเก่ง | ข้อควรระวัง: หลุดโฟกัสง่าย หลีกหนีความจริง และตั้งขอบเขตกับคนอื่นยาก"
+      }
+    ];
+
+    const grid = document.getElementById("zodiacGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModal");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContent = document.getElementById("tabContent");
+    const topBtn = document.getElementById("topBtn");
+
+    let activeFilter = "all";
+    let selectedZodiac = null;
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = zodiacData.filter(item => {
+        const matchFilter = activeFilter === "all" || item.element === activeFilter;
+        const matchSearch =
+          item.name.toLowerCase().includes(q) ||
+          item.elementLabel.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="symbol">${item.symbol}</div>
+              <span class="badge ${item.element}">${item.elementLabel.split(" ")[0]}</span>
+            </div>
+            <h2>${item.name}</h2>
+            <div class="meta">${item.dates} • ${item.modality}</div>
+            <p class="summary">${item.summary}</p>
+          </div>
+          <div class="cta">กดดูคำทำนายแยกด้าน →</div>
+        `;
+        card.addEventListener("click", () => openModal(item));
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(item) {
+      selectedZodiac = item;
+      document.getElementById("mSymbol").textContent = item.symbol;
+      document.getElementById("mName").textContent = item.name;
+      document.getElementById("mDates").textContent = item.dates;
+      document.getElementById("mElement").textContent = item.elementLabel;
+      document.getElementById("mModality").textContent = item.modality;
+      document.getElementById("mRuler").textContent = item.ruler;
+
+      tabBtns.forEach(b => b.classList.remove("active"));
+      tabBtns[0].classList.add("active");
+      showTab("personality");
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function showTab(tabKey) {
+      if (!selectedZodiac) return;
+      const titles = {
+        personality: "นิสัยและตัวตน",
+        career: "สไตล์การทำงาน",
+        love: "ความรักและความสัมพันธ์",
+        finance: "การเงิน",
+        balance: "จุดแข็ง / ข้อควรระวัง"
+      };
+      tabContent.innerHTML = `
+        <h3>${titles[tabKey]}</h3>
+        <p>${selectedZodiac[tabKey]}</p>
+      `;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", renderCards);
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        showTab(btn.dataset.tab);
+      });
+    });
+
+    closeModalBtn.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 250) {
+        topBtn.classList.add("show");
+      } else {
+        topBtn.classList.remove("show");
+      }
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
